@@ -1,0 +1,20 @@
+<div class="container">
+  <h1>Test Payment</h1>
+  <p style="color: var(--muted); margin-top: -8px;">Stripe Checkout (test mode)</p>
+
+  <div style="margin: 16px 0; display: flex; gap: 12px; align-items: center;">
+    <label for="amount">Amount (USD cents)</label>
+    <input id="amount" type="number" [(ngModel)]="amount" min="50" step="50" />
+  </div>
+
+  <button (click)="pay()" [disabled]="loading">
+    {{ loading ? 'Processing…' : 'Pay with Stripe' }}
+  </button>
+
+  <p class="msg" *ngIf="message">{{ message }}</p>
+
+  <div style="margin-top: 16px; color: var(--muted); font-size: 0.9rem;">
+    Use Stripe test card 4242 4242 4242 4242, any future expiry, any CVC.
+  </div>
+</div>
+

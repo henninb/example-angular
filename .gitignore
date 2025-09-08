@@ -1,0 +1,41 @@
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Node / Packages
+node_modules/
+
+# Angular
+.angular/cache/
+dist/
+coverage/
+tmp/
+temp/
+
+# App-specific
+payment-app/node_modules/
+payment-app/dist/
+payment-app/.angular/
+
+# Server-specific
+server/node_modules/
+server/.env
+
+# Env files
+.env
+.env.*.local
+
+# Editors
+.vscode/
+.idea/
+
+# Misc
+*.swp
+*.swo
+

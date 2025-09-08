@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>PaymentApp</title>
+  <base href="/">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- PX security script. Adjust data-timeout to control fail-fast threshold (ms). -->
+  <script id="px-script" data-timeout="8000" src="https://client.px-cloud.net/PXjJ0cYtn9/main.min.js"></script>
+  <script>
+    (function () {
+      try {
+        // Capture timing and show clear console evidence PX ran before Angular bootstrap
+        window.__pxLog = window.__pxLog || [];
+        window.__pxLog.push({ event: 'index-html-parsed', t: performance.now() });
+        var s = document.getElementById('px-script');
+        if ((window).PX || (window).px) {
+          window.__pxLoadedAt = performance.now();
+          window.__pxLog.push({ event: 'px-detected-immediately', t: window.__pxLoadedAt });
+          console.log('[PX] detected immediately at', window.__pxLoadedAt);
+        } else if (s) {
+          s.addEventListener('load', function () {
+            window.__pxLoadedAt = performance.now();
+            window.__pxLog.push({ event: 'px-onload', t: window.__pxLoadedAt });
+            console.log('[PX] script onload fired at', window.__pxLoadedAt);
+          }, { once: true });
+          s.addEventListener('error', function () {
+            console.error('[PX] script failed to load (index listener)');
+          }, { once: true });
+        }
+      } catch (e) {
+        // best-effort logging only
+      }
+    })();
+  </script>
+  <script src="https://js.stripe.com/v3/"></script>
+  <style>
+    body { font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; margin: 0; background: #f6f8fb; }
+  </style>
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
+  </head>
+<body>
+  <app-root></app-root>
+</body>
+</html>
